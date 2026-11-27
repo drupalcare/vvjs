@@ -1,6 +1,8 @@
 # Changelog
 
-## [2.0.0] (UNRELEASED)
+## [Unreleased]
+
+### Changed
 
 - Accessibility: dots and number tabs show a keyboard focus ring; progress text passes contrast; tab ids are unique per slideshow; slides are tab panels only when tabs exist; the play/pause button always shows while slides auto-advance; hidden slides are inert from the first paint.
 - Accessibility: in Windows high contrast (forced colors) the Pattern icons stay visible; they are masks painted with the text color, which the system used to replace.
@@ -10,6 +12,31 @@
 - Patterns: text over photos sits on a darker panel or band (Iris, Nightfall, Filmstrip default), Deck story bars are at least 24px wide and wrap, and the Nightfall tick row wraps instead of overflowing at 320px.
 - Pattern Nightfall: the title keeps clear of the previous and next arrows at every width, and its size follows the Pattern's width instead of the window's.
 - Patterns: the viewport breakpoint files (`vvjs-NNN.css`, `vvjs-hero-NNN.css`) no longer lay out Pattern markup, so a Pattern's own container layout is the only one that applies (hero card readable on phones, Deck tap zones kept on small screens); classic slideshows are unchanged.
+- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, comments and Pattern descriptions use American spelling, and the README has its project and issue queue links.
+- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
+- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
+
+### Added
+
+- Help page: follows the drupal.org help text standard (translatable About and Uses sections) instead of printing README.md as raw text.
+- Patterns: 5 ready-made designs (Iris, Deck, Filmstrip, Ledger, Nightfall) chosen in the format settings. They need the `vvj_patterns` sub-module of `drupal/vvj_core`.
+
+### Fixed
+
+- Patterns: Ledger, Filmstrip, Iris and Nightfall each have their own control place; Nightfall's arrows use logical positions, so Previous is on the right on right-to-left pages.
+- Patterns: Deck's previous and next tap areas stay over the card on right-to-left pages instead of covering the words.
+- Patterns: spacing, corner radius, type size, shadow and motion read shared `--vvj-*` variables with fallbacks, so a site or theme can adjust them in one place; a few odd values moved to the nearest step, under 10%.
+- Patterns: each Pattern states its stage, ground, placement and the kinds of site it serves best in `pattern.yml`.
+- Patterns: on right-to-left pages Previous sits on the right; the Deck arrow icons mirror; Nightfall uses smaller arrows in a narrow column so its title stays 12 px clear of them.
+- Patterns: sizes that followed the screen width (`vw`) now follow the Pattern's own width (`cqi`), so a Pattern in a sidebar or narrow column keeps its proportions.
+- Patterns: the Filmstrip, Iris and Nightfall captions keep their own width and ground (the module's `width: 100%` loaded later and stretched the card past the slide); Filmstrip and Iris sit on the start side on right-to-left pages.
+- Hover rules that must beat a rest rule are flattened with `:where()` so no new Pattern selector exceeds 0,2,0; the look is unchanged (check-vvj-cascade: winners changed 0).
+- Patterns: Iris text clears the slide numbers and its numbers stay in one row inside the stage; Deck text keeps room for the play button and counter; Filmstrip numbers line up with the play button and scroll instead of squeezing the active one.
+- The slideshow measures a slide without changing its opacity or stacking, and the opacity control releases its listener on detach. A `line-height` that a later `font: inherit` always overrode is removed from the dots/arrows rule; it never applied.
+- In numbers mode inside a pattern, the number buttons use the module's own size (0.875rem) and line-height (1), which the pattern base had reset to the inherited font. The Deck, Filmstrip, Iris, Ledger and Nightfall patterns keep their own number styling.
+
+## [2.0.0 to 2.0.3] (last release 2026-10-31)
+
 
 **Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
 foundation, ships `<vvjs-slideshow>` custom element extending `VvjElementBase`,
@@ -21,8 +48,6 @@ JS behavior key, and the full Drupal.vvjs.* public API surface from 1.x.
 
 ### Added
 
-- Help page: follows the drupal.org help text standard (translatable About and Uses sections) instead of printing README.md as raw text.
-- Patterns: 5 ready-made designs (Iris, Deck, Filmstrip, Ledger, Nightfall) chosen in the format settings. They need the `vvj_patterns` sub-module of `drupal/vvj_core`.
 - `drupal/vvj_core` dependency (auto-installed).
 - `vvjs.install` with `vvjs_update_10001()` to auto-enable vvj_core during
   `drush updb`.
@@ -32,7 +57,6 @@ JS behavior key, and the full Drupal.vvjs.* public API surface from 1.x.
 
 ### Changed
 
-- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, comments and Pattern descriptions use American spelling, and the README has its project and issue queue links.
 - Plugin extends `VvjStylePluginBase`. Implements four small subclass hooks;
   standard sections come from the base. 7 form sections (Hero, Responsive,
   Timing, Navigation, Animation, Display, Behavior). Same controls as v1.
@@ -49,20 +73,9 @@ JS behavior key, and the full Drupal.vvjs.* public API surface from 1.x.
   now delegate to methods on the custom element instance.
 - `getInstance()` returns the `<vvjs-slideshow>` element itself (v1 returned a
   `Slideshow` orchestrator object).
-- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
-- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
 
 ### Fixed
 
-- Patterns: Ledger, Filmstrip, Iris and Nightfall each have their own control place; Nightfall's arrows use logical positions, so Previous is on the right on right-to-left pages.
-- Patterns: Deck's previous and next tap areas stay over the card on right-to-left pages instead of covering the words.
-- Patterns: spacing, corner radius, type size, shadow and motion read shared `--vvj-*` variables with fallbacks, so a site or theme can adjust them in one place; a few odd values moved to the nearest step, under 10%.
-- Patterns: each Pattern states its stage, ground, placement and the kinds of site it serves best in `pattern.yml`.
-- Patterns: on right-to-left pages Previous sits on the right; the Deck arrow icons mirror; Nightfall uses smaller arrows in a narrow column so its title stays 12 px clear of them.
-- Patterns: sizes that followed the screen width (`vw`) now follow the Pattern's own width (`cqi`), so a Pattern in a sidebar or narrow column keeps its proportions.
-- Patterns: the Filmstrip, Iris and Nightfall captions keep their own width and ground (the module's `width: 100%` loaded later and stretched the card past the slide); Filmstrip and Iris sit on the start side on right-to-left pages.
-- Hover rules that must beat a rest rule are flattened with `:where()` so no new Pattern selector exceeds 0,2,0; the look is unchanged (check-vvj-cascade: winners changed 0).
-- Patterns: Iris text clears the slide numbers and its numbers stay in one row inside the stage; Deck text keeps room for the play button and counter; Filmstrip numbers line up with the play button and scroll instead of squeezing the active one.
 - **The arrows show when there is nothing further.** On a slideshow that does
   not loop, the previous arrow on the first slide and the next arrow on the
   last looked active but did nothing. They now stay in place, dimmed and
@@ -94,8 +107,6 @@ JS behavior key, and the full Drupal.vvjs.* public API surface from 1.x.
   transitions` library) is no longer emitted alongside an animation, matching
   v1.
 - Animation dropdown order back to v1 (None, **Zoom, Fade**, …).
-- The slideshow measures a slide without changing its opacity or stacking, and the opacity control releases its listener on detach. A `line-height` that a later `font: inherit` always overrode is removed from the dots/arrows rule; it never applied.
-- In numbers mode inside a pattern, the number buttons use the module's own size (0.875rem) and line-height (1), which the pattern base had reset to the inherited font. The Deck, Filmstrip, Iris, Ledger and Nightfall patterns keep their own number styling.
 
 ### Removed
 
