@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-11-27
+
+First release from the new `2.1.x` branch. Covers everything since 2.0.3, the last published release.
+
 ### Changed
 
 - Accessibility: dots and number tabs show a keyboard focus ring; progress text passes contrast; tab ids are unique per slideshow; slides are tab panels only when tabs exist; the play/pause button always shows while slides auto-advance; hidden slides are inert from the first paint.
