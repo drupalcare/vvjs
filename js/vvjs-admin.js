@@ -12,7 +12,7 @@
 // phpcs:disable Generic.PHP.UpperCaseConstant
 // phpcs:disable Squiz.WhiteSpace.OperatorSpacing
 
-(function (Drupal, drupalSettings, once) {
+(function vvjsAdmin(Drupal, drupalSettings, once) {
   /**
    * Sync overlay opacity range input value to the displayed span (CSP-safe).
    */
@@ -24,7 +24,7 @@
         context,
       );
 
-      rangeInputs.forEach(function (input) {
+      rangeInputs.forEach(function wireOpacityValue(input) {
         const valueEl =
           input.closest('.form-item')?.querySelector('.opacity-value') ||
           context.querySelector(
@@ -34,7 +34,7 @@
         if (!valueEl) {
           return;
         }
-        const updateValue = function () {
+        const updateValue = function syncOpacityValue() {
           valueEl.textContent = input.value;
         };
         updateValue();
@@ -58,7 +58,7 @@
         return;
       }
 
-      toggleCheckbox.forEach(function (checkbox) {
+      toggleCheckbox.forEach(function wireDeeplinkToggle(checkbox) {
         const wrapper = context.querySelector(
           '[data-vvjs-deeplink-field="true"]',
         );
@@ -78,7 +78,7 @@
          * @param {boolean} isEnabled
          *   TRUE when the checkbox is checked, so the field shows and is required.
          */
-        const updateVisibility = function (isEnabled) {
+        const updateVisibility = function setDeeplinkVisibility(isEnabled) {
           const input = wrapper.querySelector('input[type="text"]');
 
           if (isEnabled) {
@@ -104,7 +104,7 @@
         updateVisibility(checkbox.checked);
 
         // Listen for changes
-        checkbox.addEventListener('change', function () {
+        checkbox.addEventListener('change', function onDeeplinkChange() {
           updateVisibility(this.checked);
         });
       });

@@ -12,7 +12,7 @@
 // phpcs:disable Generic.PHP.UpperCaseConstant
 // phpcs:disable Squiz.WhiteSpace.OperatorSpacing
 
-(function (Drupal, drupalSettings, once) {
+(function vvjsOpacity(Drupal, drupalSettings, once) {
   /**
    * One AbortController per wired checkbox, aborted when it is unloaded.
    *
