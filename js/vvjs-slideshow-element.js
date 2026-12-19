@@ -423,7 +423,7 @@
       this.addEventListener(
         'focusin',
         (e) => {
-          const target = e.target;
+          const { target } = e;
           const hold =
             target instanceof Element &&
             target !== this._playPauseButton &&
