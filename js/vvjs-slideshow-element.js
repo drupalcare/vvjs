@@ -1228,6 +1228,7 @@
 
     goToSlide(slideIndex) {
       if (slideIndex < 1 || slideIndex > this._totalSlides) {
+        // eslint-disable-next-line no-console
         console.warn(
           `VVJS: Invalid slide ${slideIndex}. Must be between 1 and ${this._totalSlides}`,
         );

@@ -58,6 +58,7 @@
   Drupal.vvjs.goToSlide = (identifier, slideIndex) => {
     const el = getElement(identifier);
     if (!el || typeof el.goToSlide !== 'function') {
+      // eslint-disable-next-line no-console
       console.warn(
         `VVJS: Slideshow "${identifier}" not found or not yet hydrated`,
       );

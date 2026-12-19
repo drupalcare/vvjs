@@ -31,11 +31,13 @@
     attach(context, settings) {
       // Early validation - check if required settings exist
       if (!drupalSettings || !drupalSettings.vvjs) {
+        /* eslint-disable no-console */
         if (typeof console !== 'undefined' && console.warn) {
           console.warn(
             'VVJS: drupalSettings.vvjs not found. Opacity toggle disabled.',
           );
         }
+        /* eslint-enable no-console */
         return;
       }
 
@@ -46,11 +48,13 @@
         !vvjsSettings.heroSlideshowSelector ||
         !vvjsSettings.opacityValueSelector
       ) {
+        /* eslint-disable no-console */
         if (typeof console !== 'undefined' && console.warn) {
           console.warn(
             'VVJS: Required selectors missing in drupalSettings.vvjs',
           );
         }
+        /* eslint-enable no-console */
         return;
       }
 
@@ -121,9 +125,11 @@
           const isChecked = event.target.checked;
           updateOpacityVisibility(isChecked);
         } catch (error) {
+          /* eslint-disable no-console */
           if (typeof console !== 'undefined' && console.error) {
             console.error('VVJS: Error in opacity toggle handler:', error);
           }
+          /* eslint-enable no-console */
         }
       };
 
