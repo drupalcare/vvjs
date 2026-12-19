@@ -75,7 +75,8 @@
 
         /**
          * Update field visibility and required state.
-         * @param isEnabled
+         * @param {boolean} isEnabled
+         *   TRUE when the checkbox is checked, so the field shows and is required.
          */
         const updateVisibility = function (isEnabled) {
           const input = wrapper.querySelector('input[type="text"]');
