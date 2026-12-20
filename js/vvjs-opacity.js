@@ -28,7 +28,7 @@
    *   Attaches the opacity toggle behavior to hero slideshow checkbox.
    */
   Drupal.behaviors.vvjsToggleOpacity = {
-    attach(context, settings) {
+    attach(context) {
       // Early validation - check if required settings exist
       if (!drupalSettings || !drupalSettings.vvjs) {
         /* eslint-disable no-console */

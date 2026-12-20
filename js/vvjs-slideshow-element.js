@@ -674,7 +674,7 @@
       if (this._loopingEnabled) {
         this._slideIndex = (this._slideIndex % this._totalSlides) + 1;
       } else if (this._slideIndex < this._totalSlides) {
-        this._slideIndex++;
+        this._slideIndex += 1;
       } else {
         this._stopAutoSlide();
         return;
@@ -688,7 +688,7 @@
         this._slideIndex =
           this._slideIndex === 1 ? this._totalSlides : this._slideIndex - 1;
       } else if (this._slideIndex > 1) {
-        this._slideIndex--;
+        this._slideIndex -= 1;
       } else {
         return;
       }
@@ -1297,6 +1297,7 @@
      * scrolls into view; add the `data-eager` attribute to hydrate eagerly.
      *
      * @return {boolean}
+     *   TRUE once the element has hydrated.
      */
     isInitialized() {
       return this._isHydrated === true;
